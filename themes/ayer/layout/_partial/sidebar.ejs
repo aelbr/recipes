@@ -8,7 +8,11 @@
   <ul class="nav nav-main">
     <% for (var i in theme.menu){ %>
     <li class="nav-item">
-      <a class="nav-item-link" href="<%- url_for(theme.menu[i]) %>"><%= i %></a>
+      <% if (i === 'random') { %>
+      <a class="nav-item-link" href="#" id="random-post-link"><%= __(i) %></a>
+      <% } else { %>
+      <a class="nav-item-link" href="<%- url_for(theme.menu[i]) %>"><%= __(i) %></a>
+      <% } %>
     </li>
     <% } %>
   </ul>
@@ -32,3 +36,20 @@
 <div class="search-form-wrap">
   <%- partial('post/search') %>
 </div>
+<script>
+  (function() {
+    var randomPostLink = document.getElementById('random-post-link');
+    if (!randomPostLink) return;
+    var randomPosts = [
+      <% site.posts.each(function(post){ %>
+        '<%- url_for(post.path) %>',
+      <% }); %>
+    ];
+    randomPostLink.addEventListener('click', function(event) {
+      event.preventDefault();
+      if (!randomPosts.length) return;
+      var target = randomPosts[Math.floor(Math.random() * randomPosts.length)];
+      window.location.href = target;
+    });
+  })();
+</script>

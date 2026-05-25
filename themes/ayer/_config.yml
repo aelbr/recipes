@@ -2,6 +2,7 @@
 menu:
   all: ""
   tags: tags
+  random: random
 
 # Subtitle and Typing animation
 # https://github.com/mattboldt/typed.js
